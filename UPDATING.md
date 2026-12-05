@@ -1,6 +1,6 @@
 # Updating the upstream version
 
-Radicale is built as a thin derivative of the upstream-maintained GHCR image. The image tag and multi-architecture index digest are pinned in `Dockerfile`, and `upstream-project` pins the source revision used to maintain the patch in `patches/`.
+Radicale is built as a thin derivative of the upstream-maintained GHCR image. The image tag and multi-architecture index digest are pinned in `Dockerfile`, and `upstream-project` pins the source revision for the patches in `patches/`.
 
 ## Determining the upstream version
 
@@ -43,5 +43,7 @@ Radicale is built as a thin derivative of the upstream-maintained GHCR image. Th
 ## Applying the bump
 
 1. Update the release tag and index digest in `Dockerfile`, then move `upstream-project` to the matching `vX.Y.Z` tag.
-2. Check whether upstream's `get_server_netloc` (`radicale/utils.py`) now derives the authority from `Host` plus `X-Forwarded-Proto` when no `X-Forwarded-Host` is sent — StartOS's proxy sends only `X-Forwarded-Proto`. Drop `patches/0001-honor-proxied-host-for-move-authority.patch` if the fix is included; otherwise refresh it against the pinned source and confirm `git apply --check` succeeds during the image build.
-3. Review upstream changes to authentication, username validation, configuration keys, sharing record format, web routes, storage, and the image's user, entrypoint, and persistent paths.
+2. Check whether upstream's `get_server_netloc` (`radicale/utils.py`) now derives the authority from `Host` plus `X-Forwarded-Proto` when no `X-Forwarded-Host` is sent — StartOS's proxy sends only `X-Forwarded-Proto`. Drop `patches/0001-honor-proxied-host-for-move-authority.patch` if the fix is included.
+3. Drop `patches/0002-preserve-collection-share-paths.patch` when upstream collection `MOVE` preserves share mappings or rejects moves that would invalidate them.
+4. Refresh retained patches against the pinned source and confirm `git apply --check` succeeds during the image build.
+5. Review upstream changes to authentication, username validation, configuration keys, sharing record format, web routes, storage, and the image's user, entrypoint, and persistent paths.
