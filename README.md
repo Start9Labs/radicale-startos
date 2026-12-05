@@ -32,7 +32,7 @@ Radicale is a lightweight CalDAV and CardDAV server for calendars and contacts.
 
 ## Image and Container Runtime
 
-The package derives its x86_64 and aarch64 image from the official `ghcr.io/kozea/radicale` image. The Dockerfile applies one patch from `patches/` so absolute DAV `MOVE` destinations are validated against normalized StartOS HTTPS authorities. The pinned `upstream-project` submodule records the exact source revision the patch targets.
+The package derives its x86_64 and aarch64 image from the official `ghcr.io/kozea/radicale` image. The Dockerfile applies the patches in `patches/` to that image. The pinned `upstream-project` submodule records the exact source revision the patches target.
 
 One `radicale` subcontainer runs the upstream Python application as the image's unprivileged `radicale` user (UID/GID 1000). A root oneshot repairs the persistent directory and credential-file permissions before the daemon starts. The daemon uses the image's configured entrypoint with the package-managed configuration path.
 
@@ -112,6 +112,7 @@ The package changes account management, sharing defaults, and Web Interface beha
 2. DAV discovery omits an incoming share until the recipient enables and displays it.
 3. Anonymous token sharing is disabled. Authenticated map shares default to read-only.
 4. Account management is provided by StartOS actions rather than Radicale's Web Interface.
+5. DAV `MOVE` validates absolute destinations against normalized StartOS HTTPS authorities. With sharing configured, Radicale rejects whole-collection moves to protect path-based shares.
 
 ---
 
