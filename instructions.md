@@ -31,7 +31,7 @@ These actions work whether Radicale is running or stopped.
 
 ## Connecting DAV clients
 
-The Web Interface manages calendars and address books but not their contents; view and edit events and contacts in a DAV client.
+The Web Interface manages calendars and address books but not their contents; view and edit events and contacts in a DAV client. To rename a calendar or address book without changing its DAV URL, edit its display name in **Web Interface**.
 
 Use the **DAV** interface URL as the server URL. Radicale also serves standard `/.well-known/caldav` and `/.well-known/carddav` discovery paths. Enter the Radicale username and generated password when your client asks for credentials.
 

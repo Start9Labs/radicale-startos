@@ -1,0 +1,14 @@
+diff --git a/radicale/app/move.py b/radicale/app/move.py
+--- a/radicale/app/move.py
++++ b/radicale/app/move.py
+@@ -165,6 +165,10 @@ class ApplicationPartMove(ApplicationBase):
+         if shared:
+             # Would hand the owner's collection over to the sharing user
+             return httputils.NOT_ALLOWED
++        # Collection MOVE leaves share records at the old path.
++        if (self._sharing.sharing_collection_by_map or
++                self._sharing.sharing_collection_by_token):
++            return httputils.METHOD_NOT_ALLOWED
+         # The source path disappears, so the rules of DELETE apply
+         if self._permit_delete_collection:
+             if access.check("d", collection):

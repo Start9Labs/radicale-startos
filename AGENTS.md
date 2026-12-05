@@ -8,5 +8,5 @@ bare clone with no workspace, the full guide is at <https://docs.start9.com/pack
 
 ## This repo
 
-- Keep `upstream-project` pinned to the release used by `Dockerfile`; refresh the patch in `patches/` against that revision.
+- Keep `upstream-project` pinned to the release used by `Dockerfile`; refresh the patches in `patches/` against that revision.
 - Radicale's `--verify-sharing` rejects valid map records with unset optional properties. Validate sharing through its API and DAV paths instead.
