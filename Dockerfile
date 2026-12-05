@@ -1,4 +1,4 @@
-FROM ghcr.io/kozea/radicale:3.9.2@sha256:c74545ef669a3166646ec13438a31b5d0bfff198d8ba7ecd214c0a5f40f03fb4
+FROM ghcr.io/kozea/radicale:3.9.3@sha256:93f3677e53cab716562b33fa377457ffc994f684ef7df3764ec391bc51b42797
 
 USER root
 COPY patches/0001-honor-proxied-host-for-move-authority.patch /tmp/radicale-move.patch
