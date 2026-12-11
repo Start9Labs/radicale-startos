@@ -7,7 +7,7 @@ export const usersPath = `${dataPath}/users`
 export const collectionsPath = `${dataPath}/collections`
 
 export const mount = sdk.Mounts.of().mountVolume({
-  volumeId: 'main',
+  volume: sdk.volumes.main,
   subpath: null,
   mountpoint: dataPath,
   readonly: false,

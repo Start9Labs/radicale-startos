@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '3.9.3:0',
+  version: '3.9.3:1',
   releaseNotes: {
     en_US:
-      'Updated Radicale to 3.9.3. Apple Calendar can create Webcal subscriptions, and Apple Contacts can sync its My Card. Fixes several requests that failed with server errors, calendar searches that missed matching events, and recurring-event exceptions reported twice. Moving entire collections remains disabled on StartOS. Full release notes: https://github.com/Kozea/Radicale/releases/tag/v3.9.3',
+      'Radicale stops without waiting for a running health check to finish.',
     es_ES:
-      'Radicale actualizado a 3.9.3. Calendario de Apple puede crear suscripciones Webcal y Contactos de Apple puede sincronizar la tarjeta personal. Corrige varias solicitudes que fallaban con errores del servidor, búsquedas de calendario que omitían eventos coincidentes y excepciones de eventos recurrentes que aparecían dos veces. En StartOS sigue sin ser posible mover colecciones completas. Notas completas: https://github.com/Kozea/Radicale/releases/tag/v3.9.3',
+      'Radicale se detiene sin esperar a que termine una comprobación de estado en curso.',
     de_DE:
-      'Radicale auf 3.9.3 aktualisiert. Apple Kalender kann Webcal-Abonnements anlegen und Apple Kontakte kann die eigene Karte synchronisieren. Behebt mehrere Anfragen, die mit Serverfehlern scheiterten, Kalendersuchen, die passende Termine übersahen, und doppelt gemeldete Ausnahmen wiederkehrender Termine. Das Verschieben ganzer Sammlungen bleibt auf StartOS deaktiviert. Vollständige Versionshinweise: https://github.com/Kozea/Radicale/releases/tag/v3.9.3',
+      'Radicale wird beendet, ohne auf den Abschluss einer laufenden Statusprüfung zu warten.',
     pl_PL:
-      'Zaktualizowano Radicale do 3.9.3. Kalendarz Apple może tworzyć subskrypcje Webcal, a Kontakty Apple mogą synchronizować wizytówkę „Moja karta”. Naprawia kilka żądań kończących się błędem serwera, wyszukiwania w kalendarzu pomijające pasujące wydarzenia oraz podwójnie zgłaszane wyjątki wydarzeń cyklicznych. Przenoszenie całych kolekcji w StartOS nadal jest wyłączone. Pełne informacje: https://github.com/Kozea/Radicale/releases/tag/v3.9.3',
+      'Radicale zatrzymuje się bez czekania na zakończenie trwającego sprawdzania stanu.',
     fr_FR:
-      'Radicale passe à la version 3.9.3. Calendrier d’Apple peut créer des abonnements Webcal et Contacts d’Apple peut synchroniser sa fiche personnelle. Corrige plusieurs requêtes qui échouaient avec une erreur du serveur, des recherches de calendrier qui manquaient des événements correspondants et des exceptions d’événements récurrents signalées deux fois. Le déplacement de collections entières reste désactivé sur StartOS. Notes complètes : https://github.com/Kozea/Radicale/releases/tag/v3.9.3',
+      'Radicale s’arrête sans attendre la fin d’une vérification d’état en cours.',
   },
   migrations: {
     up: async () => {},
